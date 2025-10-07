@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación SISDEJU (Completa)</title>
+    <!-- Carga de Tailwind CSS para un diseño profesional -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Definición de la paleta de colores corporativos elegante */
+        :root {
+            --color-primary: #1e3a8a; /* Azul oscuro elegante (Navy) */
+            --color-secondary: #3b82f6; /* Azul brillante para acentos */
+            --color-text-dark: #1f2937; /* Gris oscuro para texto */
+            --color-bg-light: #f9fafb; /* Fondo muy claro */
+        }
+        /* Configuración de fuente Inter para un look moderno */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-light);
+            color: var(--color-text-dark);
+        }
+        /* Estilos para el scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--color-secondary); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #e0e7ff; }
+        /* Clases auxiliares */
+        .text-color-primary { color: var(--color-primary); }
+        .border-color-primary { border-color: var(--color-primary); }
+        .text-color-secondary { color: var(--color-secondary); }
+        .bg-color-secondary { background-color: var(--color-secondary); }
+        .text-color-text-dark { color: var(--color-text-dark); }
+        
+        /* Estilos para Tarjetas y Bloques de Código */
+        .info-card {
+            background-color: white;
+            border-left: 4px solid var(--color-secondary);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            margin-bottom: 1rem;
+        }
+        /* Estilo para Preformatted text (e.g., código, SQL) */
+        pre {
+            background-color: #1f2937; /* Gris oscuro para código */
+            color: #f3f4f6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-size: 0.875rem; /* text-sm */
+            line-height: 1.4;
+        }
+        /* Estilo para títulos y subtítulos inyectados */
+        .doc-content h2 {
+            font-size: 2rem; /* text-3xl */
+            font-weight: 700; /* font-bold */
+            color: var(--color-primary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+        }
+        .doc-content h3 {
+            font-size: 1.5rem; /* text-2xl */
+            font-weight: 600; /* font-semibold */
+            color: var(--color-secondary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .doc-content h4 {
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 600; /* font-semibold */
+            color: var(--color-text-dark);
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .doc-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        .doc-content th {
+            background-color: #e0e7ff; /* Fondo azul claro para encabezados */
+            color: var(--color-primary);
+            font-weight: 600;
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 2px solid var(--color-primary);
+        }
+        .doc-content td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+            background-color: white;
+            font-size: 0.95rem;
+        }
+        .doc-content tr:hover td {
+            background-color: #f3f4f6;
+        }
+        .doc-content p, .doc-content ul, .doc-content ol {
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            color: #4b5563; /* text-gray-700 */
+        }
+        .doc-content ul {
+            list-style: disc;
+            padding-left: 2rem;
+        }
+        .doc-content ol {
+            list-style: decimal;
+            padding-left: 2rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<div id="app" class="flex flex-col lg:flex-row min-h-screen">
+
+    <!-- Sidebar de Navegación (Izquierda) -->
+    <aside id="sidebar" class="bg-white lg:w-72 shadow-2xl lg:shadow-xl p-4 flex-shrink-0 border-r border-gray-200">
+        <div class="sticky top-0 lg:h-screen lg:overflow-y-auto custom-scrollbar flex flex-col items-center">
+            <!-- Logo -->
+            <div class="w-full flex justify-center mb-4">
+                <img src="../img/logopj.jpg" alt="Logo SISDEJU" class="w-32 h-auto object-contain">
+            </div>
+
+            <!-- Título -->
+            <h1 class="text-xl font-extrabold text-gray-800 mb-6 border-b-2 border-color-primary pb-2 text-center">
+                SISDEJU DOCUMENTACIÓN
+            </h1>
+
+            <!-- Navegación -->
+            <nav id="nav-list" class="w-full">
+                <!-- Los botones de navegación se inyectarán aquí -->
+            </nav>
+        </div>
+    </aside>
+
+
+    <!-- Contenido Principal (Derecha) -->
+    <main class="flex-grow p-4 lg:p-10">
+        <div id="content-container" class="max-w-4xl mx-auto doc-content">
+            <!-- El contenido dinámico se inyectará aquí -->
+        </div>
+    </main>
+</div>
+
+<script>
+    // --- Modelado de Datos ---
+    
+    // Función de ayuda para generar tablas HTML a partir de arrays de datos
+    function createTable(data, headers) {
+        let html = '<table class="w-full doc-table rounded-xl overflow-hidden shadow"><thead><tr>';
+        headers.forEach(h => html += `<th class="text-xs lg:text-sm">${h}</th>`);
+        html += '</tr></thead><tbody>';
+        data.forEach(row => {
+            html += '<tr>';
+            row.forEach(cell => html += `<td>${cell}</td>`);
+            html += '</tr>';
+        });
+        html += '</tbody></table>';
+        return html;
+    }
+
+    // Datos estructurados para README_GENERAL
+    const readmeContent = {
+        proposito: "El Sistema de Depósitos Judiciales (SISDEJU) es una plataforma diseñada para gestionar y automatizar el proceso de manejo de depósitos judiciales en el Poder Judicial. Permite a los diferentes actores del sistema judicial gestionar órdenes de pago, realizar seguimiento de depósitos, y administrar beneficiarios de manera eficiente y segura.",
+        arquitectura: [
+            { capa: "Backend", tecnologias: ["PHP 8.2 (Lógica de negocio, autenticación)", "Python 3.x (Bot para WhatsApp)"] },
+            { capa: "Frontend", tecnologias: ["HTML5/CSS3", "JavaScript (Interactividad)", "SweetAlert2", "jsPDF"] },
+            { capa: "Base de Datos", tecnologias: ["MariaDB 10.4.32 / MySQL (Datos relacionales)", "Tablas normalizadas"] },
+            { capa: "Notificaciones", tecnologias: ["Web Push API (Navegador)", "WhatsApp (Bot de Selenium)"] }
+        ],
+        roles: [
+            { id: 1, rol: "Administrador (ADMIN)", funciones: "Acceso completo, gestión de usuarios, configuración del sistema." },
+            { id: 2, rol: "MAU", funciones: "Registro de depósitos judiciales, gestión de beneficiarios." },
+            { id: 3, rol: "Secretario", funciones: "Atención y entrega de depósitos judiciales, seguimiento de expedientes." },
+            { id: 4, rol: "MOE", funciones: "Monitoreo y operación, consulta de reportes y estados." },
+            { id: 5, rol: "TEFI", funciones: "Gestión de aspectos financieros, validación de depósitos." },
+            { id: 6, rol: "Admin. Sede (ADMIN_SEDE)", funciones: "Administración limitada a nivel de sede judicial, gestión de usuarios y depósitos de su sede." }
+        ],
+        flujo: [
+            "Registro de Beneficiario: Datos personales y documentación, asociación a expedientes judiciales.",
+            "Registro de Depósito: Ingreso de información judicial, subida de documentos (PDF), asignación a beneficiario y expediente.",
+            "Procesamiento del Depósito: Cambios de estado según el flujo de trabajo, notificaciones automatizadas.",
+            "Entrega del Depósito: Registro de entrega al beneficiario, captura de firmas y documentos, actualización de estados.",
+            "Reportería y Seguimiento: Generación de reportes por período, juzgado o estado, seguimiento del historial."
+        ],
+        caracteristicas: [
+            "Sistema de notificaciones por WhatsApp mediante bot automatizado.",
+            "Notificaciones push en navegador.",
+            "Historial completo de cambios en depósitos judiciales.",
+            "Estructura de permisos granular por rol.",
+            "Validación de documentos de identidad.",
+            "Almacenamiento seguro de contraseñas mediante hash (bcrypt)."
+        ]
+    };
+
+    // Datos estructurados para MANUAL_DE_USUARIO
+    const manualContent = {
+        accesos: [
+            { seccion: "Inicio de Sesión", pasos: ["Acceda a la página de inicio.", "Ingrese su código de usuario (8 caracteres) y contraseña.", "Presione el botón 'Iniciar sesión'."] },
+            { seccion: "Panel Principal", elementos: ["Encabezado superior (Nombre/Opciones)", "Menú lateral izquierdo (Funcionalidades según rol)", "Área de contenido principal", "Icono de Notificaciones"] }
+        ],
+        gestion_depositos: {
+            registro: "Se completa un formulario con datos del beneficiario, número de expediente, juzgado, número de orden de pago, monto, fecha y se sube el archivo PDF de la orden judicial y/o resolución.",
+            acciones: [
+                { rol: "Secretario", accion: "Entregar Depósito", descripcion: "Registra fecha/hora de entrega y sube constancia. Requiere depósito en estado 'POR ENTREGAR'." },
+                { rol: "Admin", accion: "Cancelar Registro", descripcion: "Cancela el depósito indicando el motivo." },
+                { rol: "General", accion: "Notificación", descripcion: "Envía notificaciones automáticas por WhatsApp y push al beneficiario." }
+            ],
+            filtros: ["Estado del depósito", "Juzgado", "Fechas", "Beneficiario"]
+        },
+        reportes: {
+            tipos: ["Por Rango de Fechas", "Por Estado", "Por Juzgado", "Por Beneficiario"],
+            funcionalidades: ["Filtrado por diversas variables.", "Opción de Exportar a PDF y Exportar a Excel.", "Consulta de Historial de cada depósito (cronología de cambios de estado)."]
+        }
+    };
+    
+    // Datos estructurados para INSTALACION_Y_CONFIGURACION
+    const instalacionContent = {
+        requisitos: [
+            "XAMPP (v7.4 o superior): PHP 8.2+, MariaDB 10.4.32+, Apache.",
+            "Python 3.8 o superior (para el bot de WhatsApp).",
+            "Google Chrome (última versión estable) y un navegador web moderno."
+        ],
+        db_config: [
+            "Iniciar servicios Apache y MySQL en XAMPP.",
+            "Crear DB 'bd_consulta_odp' en phpMyAdmin.",
+            "Importar el archivo **bd_consulta_odp.sql**."
+        ],
+        servidor_config: [
+            "Copiar la carpeta SISDEJU en C:\\xampp\\htdocs\\.",
+            "Verificar permisos de escritura en: SISDEJU\\code_back\\documentos\\, SISDEJU\\code_back\\uploads\\, SISDEJU\\uploads\\.",
+            "Configurar credenciales en **code_back/conexion.php**."
+        ],
+        bot_config: [
+            "Instalar dependencias de Python: 'pip install selenium webdriver-manager'.",
+            "Asegurarse de tener la versión correcta de **chromedriver.exe** en bot_ws.",
+            "Verificar la ruta de Google Chrome en **bot_ws.py**."
+        ],
+        ejecucion: [
+            "Acceso al sistema: http://localhost/SISDEJU/.",
+            "Iniciar bot de WhatsApp: Ejecutar el script/archivo .bat en la carpeta **bot_ws** (Requiere escanear QR la primera vez).",
+            "Usuario Admin Predeterminado: **75169487** (Cambiar contraseña inmediatamente)."
+        ]
+    };
+
+    // Datos estructurados para ESTRUCTURA_DEL_PROYECTO
+    const estructuraContent = {
+        estructura: `
+SISDEJU/
+├── api/             # Notificaciones push (suscribe_push.php)
+├── bot_ws/          # Bot de WhatsApp (bot_ws.py, chromedriver.exe)
+├── code_back/       # Backend (PHP: Lógica de negocio, back_*.php)
+│   ├── documentos/  # Docs de identidad
+│   └── uploads/     # PDFs de órdenes/resoluciones
+├── code_front/      # Frontend (PHP/HTML: menu_admin.php, vistas/)
+├── css/             # Estilos
+├── js/              # Scripts JS (notification.js, sweetalert2.all.min.js)
+└── ...archivos raíz (index.php, bd_consulta_odp.sql, manifest.json)
+        `,
+        flujos: [
+            { flujo: "Autenticación", ruta: "index.php → back_index.php → auth.php → menu_admin.php" },
+            { flujo: "Gestión de Depósitos", ruta: "agregar_deposito.php → back_deposito_registrar.php / back_deposito_subir_pdf.php" },
+            { flujo: "Notificaciones", ruta: "back_deposito_notificar.php → api/suscribe_push.php (Web Push) / bot_ws/bot_ws.py (WhatsApp)" }
+        ]
+    };
+    
+    // Datos estructurados para BASE_DE_DATOS
+    const dbContent = {
+        tablas_principales: [
+            { tabla: "Deposito_Judicial", descripcion: "Tabla central de depósitos. Incluye monto, estado (FK), fechas y rutas de PDFs.", pk: "id_deposito" },
+            { tabla: "Persona", descripcion: "Detalle de usuarios y beneficiarios (nombre, teléfono, foto_documento).", pk: "documento" },
+            { tabla: "Beneficiario", descripcion: "Asociación de tipo de documento y número.", pk: "documento (FK a Persona)" },
+            { tabla: "Usuario", descripcion: "Datos de acceso (password_usu encriptada con bcrypt), rol (FK) y juzgado (FK).", pk: "codigo_usu" },
+            { tabla: "Historial_Deposito", descripcion: "Registro de auditoría de todos los cambios de estado y eventos.", pk: "id_historial_deposito" }
+        ],
+        relaciones: [
+            "Deposito_Judicial se relaciona N:1 con: Estado, Expediente, Juzgado y Usuario (entrega).",
+            "Usuario se relaciona N:1 con: Rol y Juzgado (opcional).",
+            "Beneficiario se relaciona 1:1 con: Persona.",
+            "Historial_Deposito se relaciona N:1 con: Deposito_Judicial y Usuario (cambio)."
+        ],
+        seguridad_almacenamiento: [
+            "Contraseñas: Almacenadas encriptadas usando **bcrypt**.",
+            "Integridad: No se eliminan registros importantes, se marcan como inactivos (estado).",
+            "Auditoría: Pista de auditoría completa en la tabla Historial_Deposito.",
+            "Archivos: PDFs e imágenes se almacenan en disco; la DB solo guarda la **ruta relativa**."
+        ]
+    };
+    
+    // Función para procesar y estructurar el contenido de API_REFERENCE (el más complejo)
+    function processApiReference() {
+        // La API Reference en el PDF está en formato tabla, la recrearemos en HTML.
+        const endpoints = [
+            {
+                seccion: "Autenticación",
+                metodos: [
+                    { endpoint: "code_back/back_index.php", metodo: "POST", descripcion: "Autentica al usuario.", params: [{ nombre: "usuario", tipo: "string", req: "Sí" }, { nombre: "password", tipo: "string", req: "Sí" }], respuesta: "Redirección a menu_admin.php" },
+                    { endpoint: "code_back/back_logout.php", metodo: "GET", descripcion: "Cierra la sesión actual.", params: [], respuesta: "Redirección a index.php" }
+                ]
+            },
+            {
+                seccion: "Beneficiarios",
+                metodos: [
+                    { endpoint: "code_back/back_beneficiario_consultar.php", metodo: "GET", descripcion: "Lista beneficiarios (con filtros).", params: [{ nombre: "documento", tipo: "string", req: "No" }, { nombre: "nombre", tipo: "string", req: "No" }] },
+                    { endpoint: "code_back/back_beneficiario_registrar.php", metodo: "POST", descripcion: "Registra nuevo beneficiario.", params: [{ nombre: "documento", tipo: "string", req: "Sí" }, { nombre: "nombre_persona", tipo: "string", req: "Sí" }, { nombre: "foto_documento", tipo: "file", req: "No" }] }
+                ]
+            },
+            {
+                seccion: "Depósitos Judiciales",
+                metodos: [
+                    { endpoint: "code_back/back_deposito_registrar.php", metodo: "POST", descripcion: "Registra nuevo depósito.", params: [{ nombre: "documento", tipo: "string", req: "Sí" }, { nombre: "n_expediente", tipo: "string", req: "Sí" }, { nombre: "monto", tipo: "decimal", req: "Sí" }] },
+                    { endpoint: "code_back/back_deposito_subir_pdf.php", metodo: "POST", descripcion: "Sube PDF de orden/resolución.", params: [{ nombre: "pdf_orden", tipo: "file", req: "Sí" }, { nombre: "id_deposito", tipo: "int", req: "Sí" }] },
+                    { endpoint: "code_back/back_deposito_estado.php", metodo: "POST", descripcion: "Actualiza el estado.", params: [{ nombre: "id_deposito", tipo: "int", req: "Sí" }, { nombre: "id_estado_nuevo", tipo: "int", req: "Sí" }] },
+                    { endpoint: "code_back/back_deposito_entregar.php", metodo: "POST", descripcion: "Registra la entrega final.", params: [{ nombre: "id_deposito", tipo: "int", req: "Sí" }, { nombre: "fecha_entrega", tipo: "datetime", req: "Sí" }] },
+                    { endpoint: "code_back/back_deposito_cargar_historial.php", metodo: "GET", descripcion: "Obtiene historial de cambios.", params: [{ nombre: "id_deposito", tipo: "int", req: "Sí" }] }
+                ]
+            },
+            {
+                seccion: "Consultas Externas y Notificaciones",
+                metodos: [
+                    { endpoint: "code_back/back_consulta_dni.php", metodo: "GET", descripcion: "Consulta DNI en servicios externos.", params: [{ nombre: "dni", tipo: "string", req: "Sí" }], respuesta: "Retorna nombre, apellido_paterno, apellido_materno." },
+                    { endpoint: "api/suscribe_push.php", metodo: "POST", descripcion: "Registra clave de suscripción Web Push.", params: [{ nombre: "subscription", tipo: "JSON", req: "Sí" }] },
+                    { endpoint: "api/ver_notificaciones.php", metodo: "GET", descripcion: "Consulta notificaciones pendientes.", params: [{ nombre: "id_rol", tipo: "int", req: "No" }] }
+                ]
+            }
+        ];
+
+        let html = '<h2>Referencia de Endpoints del Backend (PHP)</h2>';
+
+        endpoints.forEach(section => {
+            html += `<h3>${section.seccion}</h3>`;
+            section.metodos.forEach(metodo => {
+                html += `
+                    <div class="p-4 bg-white shadow-lg rounded-xl mb-4 border border-gray-100">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <span class="px-3 py-1 text-xs font-bold uppercase rounded-full ${metodo.metodo === 'GET' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700'}">${metodo.metodo}</span>
+                            <code class="font-mono text-sm text-color-text-dark">${metodo.endpoint}</code>
+                        </div>
+                        <p class="text-gray-600 mb-3"><strong>Descripción:</strong> ${metodo.descripcion}</p>
+                `;
+
+                if (metodo.params && metodo.params.length > 0) {
+                    html += '<h4 class="text-base font-semibold border-b pb-1">Parámetros de Solicitud:</h4>';
+                    html += '<table class="w-full text-xs lg:text-sm shadow-none"><thead><tr><th>Nombre</th><th>Tipo</th><th>Requerido</th><th>Descripción</th></tr></thead><tbody>';
+                    metodo.params.forEach(p => {
+                        html += `<tr><td>${p.nombre}</td><td>${p.tipo}</td><td>${p.req}</td><td>${p.descripcion || '-'}</td></tr>`;
+                    });
+                    html += '</tbody></table>';
+                }
+
+                if (metodo.respuesta) {
+                    html += `<p class="mt-4 text-gray-700"><strong>Respuesta Clave:</strong> ${metodo.respuesta}</p>`;
+                }
+                html += '</div>';
+            });
+        });
+
+        return html;
+    }
+
+    // Función para procesar y estructurar el contenido de HISTORIAL_DE_VERSIONES
+    function processVersionHistory() {
+        const versiones = [
+            { version: "v1.5.0 (Actual)", fecha: "Octubre 2025", principales: ["Notificaciones completas por WhatsApp", "Mejora en reportes y exportación a PDF", "Notificaciones push en navegador", "Corrección de errores en gestión de beneficiarios"], tecnicas: ["Actualización a PHP 8.2", "Optimización de consultas DB", "Service Worker para offline", "Seguridad de contraseñas (bcrypt)"] },
+            { version: "v1.4.0", fecha: "Junio 2025", principales: ["Reportes avanzados", "Notificaciones iniciales por WhatsApp (beta)", "Nuevo rol 'ADMIN_SEDE'", "Mejora en interfaz de listado de depósitos"], tecnicas: ["Implementación de jsPDF", "Optimización de carga de listados grandes", "Refactorización de permisos por rol"] },
+            { version: "v1.3.0", fecha: "Marzo 2025", principales: ["Cambio de estado masivo", "Historial detallado de depósitos", "Mejora en búsqueda y filtrado de expedientes", "Adición de campos para documentación PDF"], tecnicas: ["Mejoras de rendimiento en consultas complejas", "Implementación de SweetAlert2"] },
+            { version: "v1.2.0", fecha: "Diciembre 2024", principales: ["Implementación de roles MOE y TEFI", "Mejora en el proceso de registro", "Sistema de filtrado avanzado", "Validación de documentos de identidad"], tecnicas: ["Optimización de base de datos", "Implementación de AJAX para actualizaciones parciales"] },
+            { version: "v1.1.0", fecha: "Septiembre 2024", principales: ["Gestión de beneficiarios mejorada", "Subida de documentos PDF", "Integración con sistemas externos (DNI)", "Mejora en la interfaz de usuario"], tecnicas: ["Refactorización del código backend", "Estructura MVC básica", "Mejora en autenticación"] },
+            { version: "v1.0.0", fecha: "Mayo 2024", principales: ["Sistema de autenticación y gestión de usuarios", "Roles básicos (Admin, MAU, Secretario)", "Registro de depósitos", "Gestión de beneficiarios", "Consulta básica de expedientes", "Interfaz administrativa inicial"], tecnicas: ["Versión inicial"] }
+        ];
+
+        const futuras = {
+            planificadas: ["Aplicación móvil complementaria", "Sistema de firma digital para recepción de depósitos", "Integración con sistema general del Poder Judicial", "Dashboard analítico para administradores", "Optimización para alta concurrencia"],
+            backlog: ["Migración completa a arquitectura API RESTful", "Implementación de caché para consultas frecuentes", "Mejora en la seguridad general del sistema", "Implementación de pruebas automatizadas", "Optimización del rendimiento en dispositivos móviles"]
+        };
+
+        let html = '<h2>Historial de Versiones - SISDEJU</h2>';
+
+        versiones.forEach(v => {
+            const isCurrent = v.version.includes('(Actual)');
+            html += `<div class="p-6 ${isCurrent ? 'bg-red-50 border-l-4 border-red-500 shadow-xl' : 'bg-white shadow border border-gray-200'} rounded-xl mb-6">`;
+            html += `<h3 class="${isCurrent ? 'text-red-800' : 'text-color-secondary'} font-extrabold">${v.version} <span class="text-sm font-normal">(${v.fecha})</span></h3>`;
+            
+            html += '<h4 class="text-base mt-3">Características Principales:</h4><ul>';
+            v.principales.forEach(p => html += `<li>${p}</li>`);
+            html += '</ul>';
+
+            if (v.tecnicas.length > 1 || v.version !== 'v1.0.0') {
+                 html += '<h4 class="text-base mt-3">Mejoras Técnicas:</h4><ul>';
+                 v.tecnicas.forEach(t => html += `<li>${t}</li>`);
+                 html += '</ul>';
+            }
+            
+            html += '</div>';
+        });
+
+        html += '<h3>Notas para Futuras Versiones (v1.6.0+)</h3>';
+        html += '<div class="grid md:grid-cols-2 gap-6 mt-4">';
+        
+        html += '<div class="info-card border-blue-400"><h4 class="text-color-primary">Características en Consideración:</h4><ul>';
+        futuras.planificadas.forEach(f => html += `<li>${f}</li>`);
+        html += '</ul></div>';
+        
+        html += '<div class="info-card border-yellow-500"><h4 class="text-color-primary">Backlog Técnico:</h4><ul>';
+        futuras.backlog.forEach(b => html += `<li>${b}</li>`);
+        html += '</ul></div>';
+
+        html += '</div>';
+
+        return html;
+    }
+    
+    // --- Lógica de Renderizado ---
+    
+    const documentationSections = [
+        {
+            id: 'readme_general',
+            title: '1. README GENERAL',
+            icon: '📜',
+            content: `
+                <h2>Sistema de Depósitos Judiciales (SISDEJU)</h2>
+                <h3>Propósito General</h3>
+                <div class="info-card bg-red-50 border-color-secondary"><p>${readmeContent.proposito}</p></div>
+
+                <h3>Arquitectura y Tecnología</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    ${readmeContent.arquitectura.map(arq => `
+                        <div class="info-card border-gray-300">
+                            <h4 class="text-color-primary">${arq.capa}</h4>
+                            <ul class="list-disc list-inside">
+                                ${arq.tecnologias.map(t => `<li>${t}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <h3>Roles de Usuario</h3>
+                ${createTable(
+                    readmeContent.roles.map(r => [r.id, r.rol, r.funciones]),
+                    ["ID", "Rol", "Funcionalidad Principal"]
+                )}
+
+                <h3>Flujo Principal del Sistema</h3>
+                <ol class="list-decimal list-inside p-4 bg-gray-50 rounded-xl shadow-inner">
+                    ${readmeContent.flujo.map(f => `<li><strong>${f.split(': ')[0]}:</strong> ${f.split(': ')[1]}</li>`).join('')}
+                </ol>
+
+                <h3>Características Destacadas</h3>
+                <ul class="list-disc list-inside p-4 bg-yellow-50 rounded-xl border-l-4 border-yellow-500">
+                    ${readmeContent.caracteristicas.map(c => `<li>${c}</li>`).join('')}
+                </ul>
+            `
+        },
+        {
+            id: 'manual_de_usuario',
+            title: '2. MANUAL DE USUARIO',
+            icon: '📚',
+            content: `
+                <h2>Manual de Usuario - SISDEJU</h2>
+
+                <h3>1. Acceso y Panel Principal</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="info-card">
+                        <h4>Inicio de Sesión</h4>
+                        <ol class="list-decimal list-inside ml-2">
+                            ${manualContent.accesos[0].pasos.map(p => `<li>${p}</li>`).join('')}
+                        </ol>
+                        <p class="text-sm text-red-600 mt-2"><strong>Nota:</strong> Contactar al administrador en caso de olvidar contraseña.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Elementos del Panel Principal</h4>
+                        <ul class="list-disc list-inside ml-2">
+                            ${manualContent.accesos[1].elementos.map(e => `<li>${e}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>2. Gestión de Depósitos Judiciales</h3>
+                <div class="info-card bg-blue-50 border-color-secondary">
+                    <h4>Registro de Nuevo Depósito</h4>
+                    <p>${manualContent.gestion_depositos.registro}</p>
+                </div>
+
+                <h4>Acciones de Depósitos por Rol</h4>
+                ${createTable(
+                    manualContent.gestion_depositos.acciones.map(a => [a.rol, a.accion, a.descripcion]),
+                    ["Rol", "Acción", "Descripción"]
+                )}
+                
+                <h4>Filtros Disponibles en Listado</h4>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    ${manualContent.gestion_depositos.filtros.map(f => `<span class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm">${f}</span>`).join('')}
+                </div>
+
+                <h3>3. Reportes y Funciones por Rol</h3>
+                <h4>Tipos de Reportes</h4>
+                <ul class="list-disc list-inside ml-4">
+                    ${manualContent.reportes.tipos.map(t => `<li>${t}</li>`).join('')}
+                </ul>
+                <p class="mt-4"><strong>Funcionalidades de Reportes:</strong> ${manualContent.reportes.funcionalidades.join(' ')}</p>
+
+                <h4>Funciones Específicas por Rol</h4>
+                ${createTable(
+                    readmeContent.roles.map(r => [r.rol, r.funciones]),
+                    ["Rol", "Responsabilidades Clave"]
+                )}
+            `
+        },
+        {
+            id: 'instalacion_configuracion',
+            title: '3. INSTALACIÓN Y CONFIGURACIÓN',
+            icon: '⚙️',
+            content: `
+                <h2>Guía de Instalación y Configuración</h2>
+
+                <h3>Requisitos Previos</h3>
+                <div class="info-card bg-red-50 border-red-500">
+                    <ul class="list-disc list-inside">
+                        ${instalacionContent.requisitos.map(r => `<li>${r}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <h3>1. Configuración de la Base de Datos</h3>
+                <ol class="list-decimal list-inside ml-4 space-y-2">
+                    ${instalacionContent.db_config.map(c => `<li>${c}</li>`).join('')}
+                </ol>
+                <div class="bg-gray-800 text-gray-100 p-3 rounded-md mt-2 text-sm">
+                    <p>Comando para crear DB: <code class="text-yellow-400">CREATE DATABASE bd_consulta_odp;</code></p>
+                </div>
+
+                <h3>2. Configuración del Servidor Web</h3>
+                <ol class="list-decimal list-inside ml-4 space-y-2">
+                    ${instalacionContent.servidor_config.map(c => `<li>${c}</li>`).join('')}
+                </ol>
+                <p class="text-sm text-gray-600 mt-2"><strong>Rutas a verificar permisos:</strong> <code class="font-mono text-xs">SISDEJU\\code_back\\documentos\\</code>, <code class="font-mono text-xs">SISDEJU\\code_back\\uploads\\</code>, <code class="font-mono text-xs">SISDEJU\\uploads\\</code>.</p>
+                
+                <h3>3. Configuración del Bot de WhatsApp (Python)</h3>
+                <ul class="list-disc list-inside ml-4 space-y-2">
+                    ${instalacionContent.bot_config.map(c => `<li>${c}</li>`).join('')}
+                </ul>
+                <div class="bg-gray-800 text-gray-100 p-3 rounded-md mt-2 text-sm">
+                    <p>Instalación de libs: <code class="text-yellow-400">pip install selenium webdriver-manager</code></p>
+                </div>
+
+                <h3>4. Ejecución del Sistema</h3>
+                <ol class="list-decimal list-inside ml-4 space-y-2">
+                    ${instalacionContent.ejecucion.map(e => `<li>${e}</li>`).join('')}
+                </ol>
+                
+                <h3 class="mt-8">Solución de Problemas Comunes</h3>
+                <p>La guía incluye pasos para verificar la conexión a la DB, la compatibilidad de **chromedriver.exe** y los problemas de permisos en directorios de subida.</p>
+            `
+        },
+        {
+            id: 'estructura_proyecto',
+            title: '4. ESTRUCTURA DEL PROYECTO',
+            icon: '📁',
+            content: `
+                <h2>Organización del Código y Directorios</h2>
+
+                <h3>Estructura General de Carpetas</h3>
+                <pre class="shadow-xl">${estructuraContent.estructura}</pre>
+
+                <h3>Detalle de Archivos Clave</h3>
+                <table class="w-full doc-table">
+                    <thead><tr><th>Directorio</th><th>Archivos/Contenido</th></tr></thead>
+                    <tbody>
+                        <tr><td>**Raíz**</td><td>index.php (login), encriptar_pass.php, bd_consulta_odp.sql, manifest.json (PWA)</td></tr>
+                        <tr><td>**api/**</td><td>notis_estado.json, suscribe_push.php (Web Push)</td></tr>
+                        <tr><td>**bot_ws/**</td><td>bot_ws.py (Script Python), chromedriver.exe, bot_log.txt</td></tr>
+                        <tr><td>**code_back/**</td><td>conexion.php, auth.php, back_*.php (Lógica de negocio y endpoints)</td></tr>
+                        <tr><td>**code_front/**</td><td>menu_admin.php, vistas/ (agregar_deposito.php, listado_*.php)</td></tr>
+                        <tr><td>**js/**</td><td>notification.js (Push), sweetalert2.all.min.js, /jspdf/</td></tr>
+                        <tr><td>**uploads/**</td><td>Archivos subidos por usuarios</td></tr>
+                    </tbody>
+                </table>
+                
+                <h3>Flujos Principales del Sistema</h3>
+                ${createTable(
+                    estructuraContent.flujos.map(f => [f.flujo, f.ruta]),
+                    ["Flujo", "Ruta de Archivos Clave"]
+                )}
+            `
+        },
+        {
+            id: 'base_de_datos',
+            title: '5. BASE DE DATOS (Esquema)',
+            icon: '🗄️',
+            content: `
+                <h2>Esquema de Base de Datos - bd_consulta_odp</h2>
+
+                <h3>Tablas Principales y Descripción</h3>
+                ${createTable(
+                    dbContent.tablas_principales.map(t => [t.tabla, t.descripcion, t.pk]),
+                    ["Tabla", "Descripción", "Clave Primaria (PK)"]
+                )}
+
+                <h3>Relaciones Clave</h3>
+                <ul class="list-disc list-inside ml-4">
+                    ${dbContent.relaciones.map(r => `<li>${r}</li>`).join('')}
+                </ul>
+                
+                <h3>Consideraciones de Seguridad y Almacenamiento</h3>
+                <ul class="list-disc list-inside ml-4">
+                    ${dbContent.seguridad_almacenamiento.map(s => `<li>${s}</li>`).join('')}
+                </ul>
+            `
+        },
+        {
+            id: 'api_reference',
+            title: '6. API REFERENCE (Endpoints)',
+            icon: '🔗',
+            content: processApiReference()
+        },
+        {
+            id: 'historial_de_versiones',
+            title: '7. HISTORIAL DE VERSIONES',
+            icon: '🕰️',
+            content: processVersionHistory()
+        }
+    ];
+
+    let currentActiveTab = documentationSections[0].id;
+
+    function renderNavigation() {
+        const navList = document.getElementById('nav-list');
+        navList.innerHTML = ''; // Limpiar navegación
+
+        documentationSections.forEach(section => {
+            const isActive = section.id === currentActiveTab;
+            const buttonClass = isActive
+                ? 'bg-color-secondary text-white shadow-lg shadow-red-300 transform scale-105'
+                : 'text-gray-700 hover:bg-gray-100 hover:text-color-primary';
+
+            const button = document.createElement('button');
+            button.className = `w-full text-left flex items-center p-3 rounded-xl transition duration-200 font-medium mb-2 ${buttonClass}`;
+            button.innerHTML = `<span class="text-xl mr-3">${section.icon}</span> ${section.title}`;
+            button.setAttribute('data-target', section.id);
+            button.onclick = () => {
+                currentActiveTab = section.id;
+                renderContent(section.id);
+                renderNavigation(); // Redibujar para actualizar el estado activo
+            };
+            navList.appendChild(button);
+        });
+    }
+
+    function renderContent(sectionId) {
+        const contentContainer = document.getElementById('content-container');
+        const section = documentationSections.find(s => s.id === sectionId);
+
+        if (section) {
+            contentContainer.innerHTML = section.content;
+            // Scroll to top of content area on tab change
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    // Función de inicialización
+    function initializeDocumentation() {
+        // Renderizar la navegación y el contenido inicial (README_GENERAL)
+        renderNavigation();
+        renderContent(currentActiveTab);
+    }
+
+    // Inicializar la aplicación cuando el script se cargue
+    window.onload = initializeDocumentation;
+
+</script>
+
+</body>
+</html>
